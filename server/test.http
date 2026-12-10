@@ -1,0 +1,34 @@
+@base = http://localhost:5000/api
+
+### 1. Login
+# @name login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "demo@example.com", "password": "password123" }
+
+### 2. Create event
+# @name createEvent
+POST {{base}}/events
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{ "name": "TechFest 2027", "date": "2027-02-15" }
+
+### 3. Publish with 2 seats
+# @name publish
+PATCH {{base}}/events/{{createEvent.response.body.$._id}}
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{ "status": "published", "ticketCategories": [{ "name": "General", "capacity": 2 }] }
+
+### 4. Register a visitor
+POST {{base}}/public/events/{{createEvent.response.body.$.slug}}/register
+Content-Type: application/json
+
+{
+  "name": "Asha",
+  "email": "asha@example.com",
+  "ticketCategory": "{{publish.response.body.$.ticketCategories[0]._id}}"
+}
