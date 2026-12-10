@@ -32,3 +32,16 @@ Content-Type: application/json
   "email": "asha@example.com",
   "ticketCategory": "{{publish.response.body.$.ticketCategories[0]._id}}"
 }
+
+### 5. Dashboard
+# @name dashboard
+GET {{base}}/dashboard
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 6. Search participants
+GET {{base}}/events/{{dashboard.response.body.$.recent[0].event._id}}/registrations?q=asha
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 7. Export CSV
+GET {{base}}/events/{{dashboard.response.body.$.recent[0].event._id}}/registrations/csv
+Authorization: Bearer {{login.response.body.$.token}}

@@ -5,6 +5,7 @@ import mongoose from 'mongoose';
 import { authRouter, requireAuth } from './auth.js';
 import eventRouter from './events.js';
 import publicRouter from './public.js';
+import { dashboard, participantsRouter } from './participants.js';
 
 if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET is missing');
 
@@ -15,6 +16,8 @@ app.use(express.json({ limit: '200kb' }));
 app.use('/api/auth', authRouter);
 app.use('/api/events', requireAuth, eventRouter);
 app.use('/api/public', publicRouter);
+app.get('/api/dashboard', requireAuth, dashboard);
+app.use('/api/events/:id/registrations', requireAuth, participantsRouter);
 
 // Express 5 sends errors from async handlers here
 app.use((err, req, res, next) => {
