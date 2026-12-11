@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from './auth.jsx';
 import { api } from './api.js';
 
@@ -23,11 +24,13 @@ export default function Dashboard() {
     api('/dashboard').then(setData).catch((e) => setError(e.message));
   }, []);
 
-  const events = (list) => list.map((e) => [e._id, e.name, day(e.date)]);
+  const events = (list) =>
+    list.map((e) => [e._id, <Link to={`/events/${e._id}`}>{e.name}</Link>, `${day(e.date)}, ${e.status}`]);
 
   return (
     <main>
       <header><h1>{org.name}</h1><button onClick={logout}>Log out</button></header>
+      <p><Link to="/events/new">Create a new event</Link></p>
       {error && <p className="error" role="alert">{error}</p>}
       {!data && !error && <p>Loading your events…</p>}
       {data && <>
